@@ -1,0 +1,6 @@
+{
+  "name": "Animal Foundation",
+  "description": "24/7 street animal rescue, veterinary rehabilitation, Pawsitive Protectors vaccination & reflective collar drives, adoption, and transparent 80G donations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
