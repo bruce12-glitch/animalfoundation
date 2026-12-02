@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
 import { AdoptionSection } from './components/AdoptionSection';
+import { CareBasketSection } from './components/CareBasketSection';
 import { DonateVolunteerSection } from './components/DonateVolunteerSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { LoveWallSection } from './components/LoveWallSection';
 import { PawsitiveSection } from './components/PawsitiveSection';
 import { ProgramsSection } from './components/ProgramsSection';
 import { RescueSection } from './components/RescueSection';
+import { ShelterDayTimeline } from './components/ShelterDayTimeline';
 import { StoriesFooter } from './components/StoriesFooter';
 import {
+  INITIAL_LOVE_NOTES,
   INITIAL_PETS,
   INITIAL_RESCUE_CASES,
   ORGANIZATION_INFO,
@@ -18,9 +22,12 @@ import type {
   DonationDesignation,
   DonationFrequency,
   DonationPledge,
+  LoveWallNote,
+  PetStampVariant,
   ProgramItem,
   RescueCase,
   RescueUrgency,
+  ShelterDayMoment,
   VolunteerRegistration,
   VolunteerRole,
 } from './types/foundation';
@@ -31,6 +38,8 @@ const STORAGE_KEYS = {
   rescues: 'af_rescue_cases_v1',
   donations: 'af_donations_v1',
   volunteers: 'af_volunteers_v1',
+  favorites: 'af_favorite_pets_v1',
+  loveNotes: 'af_love_wall_notes_v1',
 } as const;
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -56,10 +65,17 @@ export default function App() {
   const [volunteers, setVolunteers] = useState<VolunteerRegistration[]>(() =>
     readStorage<VolunteerRegistration[]>(STORAGE_KEYS.volunteers, []),
   );
+  const [favoritePetIds, setFavoritePetIds] = useState<string[]>(() =>
+    readStorage<string[]>(STORAGE_KEYS.favorites, []),
+  );
+  const [loveNotes, setLoveNotes] = useState<LoveWallNote[]>(() =>
+    readStorage<LoveWallNote[]>(STORAGE_KEYS.loveNotes, INITIAL_LOVE_NOTES),
+  );
 
   const [presetDonationAmount, setPresetDonationAmount] = useState<number | null>(null);
   const [presetDonationDesignation, setPresetDonationDesignation] =
     useState<DonationDesignation | null>(null);
+  const [presetCareNote, setPresetCareNote] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -93,6 +109,22 @@ export default function App() {
     }
   }, [volunteers]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favoritePetIds));
+    } catch {
+      // ignore
+    }
+  }, [favoritePetIds]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.loveNotes, JSON.stringify(loveNotes));
+    } catch {
+      // ignore
+    }
+  }, [loveNotes]);
+
   const scrollToSection = (sectionId: string) => {
     if (sectionId === 'top') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -110,6 +142,20 @@ export default function App() {
   ) => {
     if (target === 'donate' && presetDesignation) {
       setPresetDonationDesignation(presetDesignation);
+      setPresetCareNote(null);
+    }
+    scrollToSection(target);
+  };
+
+  const handleMomentAction = (
+    target: ShelterDayMoment['actionTarget'],
+    presetAmountInr?: number,
+    presetDesignation?: DonationDesignation,
+  ) => {
+    if (target === 'donate') {
+      if (presetAmountInr) setPresetDonationAmount(presetAmountInr);
+      if (presetDesignation) setPresetDonationDesignation(presetDesignation);
+      setPresetCareNote(null);
     }
     scrollToSection(target);
   };
@@ -117,7 +163,40 @@ export default function App() {
   const handleSponsorPawsitive = (amountInr: number) => {
     setPresetDonationAmount(amountInr);
     setPresetDonationDesignation('Pawsitive Protectors (Collars & ARV)');
+    setPresetCareNote(null);
     scrollToSection('donate');
+  };
+
+  const handleGiftCareBasket = (
+    amountInr: number,
+    designation: DonationDesignation,
+    careNote: string,
+  ) => {
+    setPresetDonationAmount(amountInr);
+    setPresetDonationDesignation(designation);
+    setPresetCareNote(careNote || null);
+    scrollToSection('donate');
+  };
+
+  const handleToggleFavoritePet = (petId: string) => {
+    setFavoritePetIds((prev) =>
+      prev.includes(petId) ? prev.filter((id) => id !== petId) : [...prev, petId],
+    );
+  };
+
+  const handleAddLoveNote = (payload: {
+    authorName: string;
+    cityOrPet: string;
+    message: string;
+    stamp: PetStampVariant;
+  }): LoveWallNote => {
+    const created: LoveWallNote = {
+      id: `note-${Date.now()}`,
+      ...payload,
+      createdAtLabel: 'Just now',
+    };
+    setLoveNotes((prev) => [created, ...prev]);
+    return created;
   };
 
   const handleSubmitApplication = (
@@ -204,7 +283,7 @@ export default function App() {
   const userAddedRescueCount = Math.max(0, rescueCases.length - INITIAL_RESCUE_CASES.length);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#2B2623]">
+    <div className="min-h-screen flex flex-col bg-[#FFFDFD] text-[#2D1F25]">
       <Header onNavigateSection={scrollToSection} />
 
       <main className="flex-1">
@@ -217,13 +296,19 @@ export default function App() {
 
         <ProgramsSection onProgramAction={handleProgramAction} />
 
+        <ShelterDayTimeline onMomentAction={handleMomentAction} />
+
         <PawsitiveSection onSponsorPawsitive={handleSponsorPawsitive} />
 
         <AdoptionSection
           pets={INITIAL_PETS}
           applications={applications}
+          favoritePetIds={favoritePetIds}
+          onToggleFavorite={handleToggleFavoritePet}
           onSubmitApplication={handleSubmitApplication}
         />
+
+        <CareBasketSection onGiftBasket={handleGiftCareBasket} />
 
         <RescueSection
           rescueCases={rescueCases}
@@ -233,12 +318,15 @@ export default function App() {
         <DonateVolunteerSection
           presetAmount={presetDonationAmount}
           presetDesignation={presetDonationDesignation}
+          presetCareNote={presetCareNote}
           monthlyRaisedInr={monthlyRaisedInr}
           donationsCount={donations.length}
           activeVolunteersCount={ORGANIZATION_INFO.initialActiveVolunteers + volunteers.length}
           onCreateDonation={handleCreateDonation}
           onRegisterVolunteer={handleRegisterVolunteer}
         />
+
+        <LoveWallSection notes={loveNotes} onAddNote={handleAddLoveNote} />
 
         <StoriesFooter onNavigateSection={scrollToSection} />
       </main>

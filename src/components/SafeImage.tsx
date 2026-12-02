@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PawPrint } from 'lucide-react';
+import { HeartPawMark } from './PetMotifs';
 
 interface SafeImageProps {
   src: string;
@@ -23,10 +23,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#F3EFE8] text-[#6E655D] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F9EAF0] text-[#7A5F6B] p-6 text-center ${className}`}
       >
-        <PawPrint className="w-8 h-8 text-[#3D7A63] mb-2" aria-hidden="true" />
-        <span className="text-sm font-medium text-[#2B2623]">
+        <HeartPawMark className="w-9 h-9 text-[#C43E6B] mb-2" />
+        <span className="text-sm font-medium text-[#2D1F25]">
           {fallbackTitle ?? alt}
         </span>
       </div>

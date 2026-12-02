@@ -1,5 +1,7 @@
 import type {
   AdoptablePet,
+  CareBasketItem,
+  DonationDesignation,
   DonationFrequency,
   PetCategory,
   RescueUrgency,
@@ -215,6 +217,81 @@ export function validateVolunteerForm(
   return errors;
 }
 
+export interface CareBasketLineItem {
+  item: CareBasketItem;
+  quantity: number;
+  subtotalInr: number;
+}
+
+export interface CareBasketSummary {
+  lines: CareBasketLineItem[];
+  totalItems: number;
+  totalInr: number;
+  recommendedDesignation: DonationDesignation;
+}
+
+export function calculateCareBasketSummary(
+  catalog: CareBasketItem[],
+  quantities: Record<string, number>,
+): CareBasketSummary {
+  const lines: CareBasketLineItem[] = [];
+  const designationTotals: Partial<Record<DonationDesignation, number>> = {};
+
+  for (const item of catalog) {
+    const rawQty = quantities[item.id] ?? 0;
+    const quantity = Number.isFinite(rawQty) ? Math.min(25, Math.max(0, Math.floor(rawQty))) : 0;
+    if (quantity > 0) {
+      const subtotalInr = quantity * item.unitPriceInr;
+      lines.push({ item, quantity, subtotalInr });
+      designationTotals[item.designation] = (designationTotals[item.designation] ?? 0) + subtotalInr;
+    }
+  }
+
+  const totalItems = lines.reduce((sum, line) => sum + line.quantity, 0);
+  const totalInr = lines.reduce((sum, line) => sum + line.subtotalInr, 0);
+
+  let recommendedDesignation: DonationDesignation = 'Daily Street Food Bowl';
+  let highestSpend = -1;
+  for (const [desig, spend] of Object.entries(designationTotals) as [DonationDesignation, number][]) {
+    if (spend > highestSpend) {
+      highestSpend = spend;
+      recommendedDesignation = desig;
+    }
+  }
+
+  return {
+    lines,
+    totalItems,
+    totalInr,
+    recommendedDesignation,
+  };
+}
+
+export interface LoveNoteFormInput {
+  authorName: string;
+  cityOrPet: string;
+  message: string;
+}
+
+export function validateLoveNoteForm(
+  input: LoveNoteFormInput,
+): ValidationErrors<keyof LoveNoteFormInput> {
+  const errors: ValidationErrors<keyof LoveNoteFormInput> = {};
+  if (input.authorName.trim().length < 2) {
+    errors.authorName = 'Please write your name.';
+  }
+  if (input.cityOrPet.trim().length < 2) {
+    errors.cityOrPet = 'Add your city or the pet you are cheering for.';
+  }
+  const msg = input.message.trim();
+  if (msg.length < 6) {
+    errors.message = 'Write a short warm wish (at least 6 characters).';
+  } else if (msg.length > 220) {
+    errors.message = 'Please keep your note under 220 characters.';
+  }
+  return errors;
+}
+
 export function formatInr(amount: number): string {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -226,3 +303,4 @@ export function formatInr(amount: number): string {
 export function generateReferenceId(prefix: 'AF-ADP' | 'RES-2026' | 'AF-80G' | 'AF-VOL', sequence: number): string {
   return `${prefix}-${String(sequence).padStart(3, '0')}`;
 }
+

@@ -120,3 +120,45 @@ export interface RecoveryStory {
   imageUrl?: string;
   imageAlt?: string;
 }
+
+export type CareBasketIconKey =
+  | 'bowl'
+  | 'coat'
+  | 'blanket'
+  | 'collar'
+  | 'clinic'
+  | 'matka';
+
+export interface CareBasketItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  unitPriceInr: number;
+  iconKey: CareBasketIconKey;
+  designation: DonationDesignation;
+}
+
+export interface ShelterDayMoment {
+  id: string;
+  timeLabel: string;
+  title: string;
+  highlight: string;
+  description: string;
+  iconKey: 'morning-bowl' | 'clinic-rounds' | 'courtyard-nap' | 'evening-walk' | 'night-watch';
+  actionLabel: string;
+  actionTarget: 'donate' | 'volunteer' | 'pawsitive' | 'rescue';
+  presetAmountInr?: number;
+  presetDesignation?: DonationDesignation;
+}
+
+export type PetStampVariant = 'dog-ear' | 'cat-whisker' | 'heart-paw' | 'sleeping-pup';
+
+export interface LoveWallNote {
+  id: string;
+  authorName: string;
+  cityOrPet: string;
+  message: string;
+  stamp: PetStampVariant;
+  createdAtLabel: string;
+}
+

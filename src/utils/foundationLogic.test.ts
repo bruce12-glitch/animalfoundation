@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  calculateCareBasketSummary,
   calculateDonationImpact,
   calculatePawsitiveImpact,
   filterAdoptablePets,
@@ -10,10 +11,11 @@ import {
   isValidPan,
   validateAdoptionForm,
   validateDonationForm,
+  validateLoveNoteForm,
   validateRescueReport,
   validateVolunteerForm,
 } from './foundationLogic';
-import { INITIAL_PETS } from '../data/foundationData';
+import { CARE_BASKET_ITEMS, INITIAL_PETS } from '../data/foundationData';
 
 test('calculatePawsitiveImpact computes exact transparent breakdown and clamps bounds', () => {
   const tenDogs = calculatePawsitiveImpact(10);
@@ -162,3 +164,39 @@ test('validateVolunteerForm and reference formatting work reliably', () => {
   assert.equal(generateReferenceId('RES-2026', 419), 'RES-2026-419');
   assert.equal(generateReferenceId('AF-80G', 7), 'AF-80G-007');
 });
+
+test('calculateCareBasketSummary totals items, clamps invalid quantities, and selects top designation', () => {
+  const summary = calculateCareBasketSummary(CARE_BASKET_ITEMS, {
+    'basket-bowl': 2,
+    'basket-coat': 1,
+    'basket-matka': -3,
+  });
+  assert.equal(summary.totalItems, 3);
+  assert.equal(summary.totalInr, 510);
+  assert.equal(summary.lines.length, 2);
+  assert.equal(summary.recommendedDesignation, 'Medical Shelter & Surgery');
+
+  const empty = calculateCareBasketSummary(CARE_BASKET_ITEMS, {});
+  assert.equal(empty.totalItems, 0);
+  assert.equal(empty.totalInr, 0);
+});
+
+test('validateLoveNoteForm enforces short friendly note bounds', () => {
+  const invalid = validateLoveNoteForm({
+    authorName: 'A',
+    cityOrPet: '',
+    message: 'Hi',
+  });
+  assert.ok(invalid.authorName);
+  assert.ok(invalid.cityOrPet);
+  assert.ok(invalid.message);
+
+  const valid = validateLoveNoteForm({
+    authorName: 'Kavya',
+    cityOrPet: 'For Bruno · Delhi',
+    message: 'Sending warm hugs and extra belly rubs to Bruno today!',
+  });
+  assert.equal(Object.keys(valid).length, 0);
+});
+
+

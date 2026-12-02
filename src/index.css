@@ -2,22 +2,23 @@
 
 @theme {
   --font-display: "Lora", Georgia, serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-canvas: #FFFFFF;
-  --color-soft: #FAF8F4;
-  --color-oat: #F3EFE8;
-  --color-sage-tint: #EDF3EF;
-  --color-honey-tint: #FBF4E7;
-  --color-border: #E7E1D8;
-  --color-ink: #2B2623;
-  --color-body: #4E4640;
-  --color-muted: #6E655D;
-  --color-sage: #3D7A63;
-  --color-sage-dark: #2F614E;
-  --color-honey: #9E6324;
-  --color-coral: #C44D42;
-  --color-coral-dark: #A53D33;
+  --color-canvas: #FFFDFD;
+  --color-blush: #FDF5F7;
+  --color-petal: #F9EAF0;
+  --color-rose-tint: #FDEBF1;
+  --color-peach-blush: #FFF2EE;
+  --color-border: #F0D9E1;
+  --color-border-strong: #E4C3CF;
+  --color-ink: #2D1F25;
+  --color-body: #553F49;
+  --color-muted: #7A5F6B;
+  --color-rose: #C43E6B;
+  --color-rose-dark: #A12F56;
+  --color-rose-soft: #E06D92;
+  --color-urgent: #B83249;
+  --color-urgent-dark: #96253A;
 }
 
 @layer base {
@@ -26,6 +27,11 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-canvas);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3 {
@@ -46,4 +52,9 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.pet-pattern-blush {
+  background-image: radial-gradient(rgba(196, 62, 107, 0.065) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
 }

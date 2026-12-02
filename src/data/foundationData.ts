@@ -1,9 +1,12 @@
 import type {
   AdoptablePet,
+  CareBasketItem,
   HelplineEntry,
+  LoveWallNote,
   ProgramItem,
   RecoveryStory,
   RescueCase,
+  ShelterDayMoment,
 } from '../types/foundation';
 
 export const ASSET_PATHS = {
@@ -350,3 +353,152 @@ export const RECOVERY_STORIES: RecoveryStory[] = [
     imageAlt: 'Three calm neighborhood street dogs resting peacefully in tree shade beside freshly filled clay water bowls',
   },
 ];
+
+export const CARE_BASKET_ITEMS: CareBasketItem[] = [
+  {
+    id: 'basket-bowl',
+    name: 'Warm Rice & Chicken Bowl',
+    subtitle: 'Freshly cooked morning meal for one hungry dog or puppy',
+    unitPriceInr: 80,
+    iconKey: 'bowl',
+    designation: 'Daily Street Food Bowl',
+  },
+  {
+    id: 'basket-coat',
+    name: 'Cozy Winter Knit Coat',
+    subtitle: 'Soft stitched fleece jacket for senior street dogs on cold nights',
+    unitPriceInr: 350,
+    iconKey: 'coat',
+    designation: 'Medical Shelter & Surgery',
+  },
+  {
+    id: 'basket-blanket',
+    name: 'Soft Cotton Nap Blanket',
+    subtitle: 'Washable padded bedding for a recovering shelter kennel',
+    unitPriceInr: 250,
+    iconKey: 'blanket',
+    designation: 'Medical Shelter & Surgery',
+  },
+  {
+    id: 'basket-collar',
+    name: 'Glow-in-Dark Night Collar',
+    subtitle: 'High-visibility reflective collar with gentle buckle',
+    unitPriceInr: 120,
+    iconKey: 'collar',
+    designation: 'Pawsitive Protectors (Collars & ARV)',
+  },
+  {
+    id: 'basket-clinic',
+    name: 'Gentle Wound & Vet Kit',
+    subtitle: 'Clean dressings, antiseptic wash, and soothing pain relief',
+    unitPriceInr: 450,
+    iconKey: 'clinic',
+    designation: 'Emergency Rescue & Ambulance',
+  },
+  {
+    id: 'basket-matka',
+    name: 'Shaded Clay Water Matka',
+    subtitle: 'Cool earthen drinking bowl placed under neighborhood neem trees',
+    unitPriceInr: 150,
+    iconKey: 'matka',
+    designation: 'Daily Street Food Bowl',
+  },
+];
+
+export const SHELTER_DAY_MOMENTS: ShelterDayMoment[] = [
+  {
+    id: 'day-morning',
+    timeLabel: '6:30 AM',
+    title: 'Warm bowls & happy tail wags',
+    highlight: '110+ freshly cooked meals served',
+    description:
+      'Before the city wakes up, our kitchen simmers rice, pumpkin, curd, and soft chicken. Every shy newcomer gets their bowl set gently beside their mat so they never have to rush.',
+    iconKey: 'morning-bowl',
+    actionLabel: 'Sponsor morning food bowls',
+    actionTarget: 'donate',
+    presetAmountInr: 500,
+    presetDesignation: 'Daily Street Food Bowl',
+  },
+  {
+    id: 'day-clinic',
+    timeLabel: '9:30 AM',
+    title: 'Clinic rounds & gentle bandages',
+    highlight: 'Dr. Sunita checks every recovering animal',
+    description:
+      'Clean cotton wraps, soft voices, and patience. We take extra time with nervous roadside rescues so they learn that human hands bring relief, not fear.',
+    iconKey: 'clinic-rounds',
+    actionLabel: 'Support medical care',
+    actionTarget: 'donate',
+    presetAmountInr: 1500,
+    presetDesignation: 'Medical Shelter & Surgery',
+  },
+  {
+    id: 'day-nap',
+    timeLabel: '1:00 PM',
+    title: 'Sunlit courtyard naps',
+    highlight: 'Quiet hours across all recovery wings',
+    description:
+      'When the afternoon warms up, fans hum softly and puppies curl together on cotton rugs. Volunteers sit nearby reading or brushing older dogs like Sheru.',
+    iconKey: 'courtyard-nap',
+    actionLabel: 'Spend a Sunday at the shelter',
+    actionTarget: 'volunteer',
+  },
+  {
+    id: 'day-walk',
+    timeLabel: '5:30 PM',
+    title: 'Evening collar & vaccine walks',
+    highlight: 'Neighbors walking Saket & Mehrauli lanes',
+    description:
+      'Small neighborhood teams stroll out with treats, glowing reflective collars, and anti-rabies shots—helping community dogs stay safe and visible once headlights come on.',
+    iconKey: 'evening-walk',
+    actionLabel: 'Sponsor reflective collars',
+    actionTarget: 'pawsitive',
+  },
+  {
+    id: 'day-night',
+    timeLabel: '10:00 PM',
+    title: 'Night helpline & ambulance watch',
+    highlight: '24-hour phone answered by a real handler',
+    description:
+      'Even after the courtyard lights dim, one ambulance stays fuelled and ready with warm blankets, stretchers, and first-aid kits for any midnight roadside call.',
+    iconKey: 'night-watch',
+    actionLabel: 'See our 24-hour rescue desk',
+    actionTarget: 'rescue',
+  },
+];
+
+export const INITIAL_LOVE_NOTES: LoveWallNote[] = [
+  {
+    id: 'note-1',
+    authorName: 'Rhea Kapoor',
+    cityOrPet: 'For Sheru · New Delhi',
+    message: 'Sending the gentlest ear scratches to Sheru! Your calm little smile made my whole week brighter.',
+    stamp: 'dog-ear',
+    createdAtLabel: 'Today',
+  },
+  {
+    id: 'note-2',
+    authorName: 'Vikram & Megha',
+    cityOrPet: 'Adopted Ginger · Noida',
+    message: 'Three years since we brought home our little indie pup from Sultanpur—she still greets every morning with happy zooms.',
+    stamp: 'heart-paw',
+    createdAtLabel: '2 days ago',
+  },
+  {
+    id: 'note-3',
+    authorName: 'Aditi Sen',
+    cityOrPet: 'For Tara & Meera · Gurugram',
+    message: 'Wishing both sweet kitties sunny windowsills, soft blankets, and forever families who adore their afternoon purrs.',
+    stamp: 'cat-whisker',
+    createdAtLabel: '4 days ago',
+  },
+  {
+    id: 'note-4',
+    authorName: 'Pranav Joshi',
+    cityOrPet: 'Sunday Collar Walker · Saket',
+    message: 'Seeing all the street dogs in our lane glow safely in their collars last night felt so peaceful. Thank you to the whole team.',
+    stamp: 'sleeping-pup',
+    createdAtLabel: 'Last week',
+  },
+];
+
